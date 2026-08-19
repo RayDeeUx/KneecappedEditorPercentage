@@ -220,15 +220,11 @@ public:
 	static void prepareFadeOut() {
 		Manager* manager = Manager::get();
 		if (geode::Label* label = manager->percentageLabelEditorSlider; label) {
-		    log::info("manager->percentageLabelEditorSlider->getOpacity(): {}", label->getOpacity());
-		    log::info("manager->percentageLabelEditorSlider->numberOfRunningActions(): {}", label->numberOfRunningActions());
 			if (label->getActionByTag(20260819)) label->stopActionByTag(20260819);
 			label->setOpacity(manager->colorAndOpacityEditorSlider.a);
 			if (manager->fadeOutEditorSlider) label->runAction(CCSequence::createWithTwoActions(CCDelayTime::create(1.5f), CCFadeOut::create(1.f)))->setTag(20260819);
 		}
 		if (geode::Label* label = manager->percentageLabelOverlayManager; label) {
-		    log::info("manager->percentageLabelOverlayManager->getOpacity(): {}", label->getOpacity());
-		    log::info("manager->percentageLabelOverlayManager->numberOfRunningActions(): {}", label->numberOfRunningActions());
 			if (label->getActionByTag(20260819)) label->stopActionByTag(20260819);
 			label->setOpacity(manager->colorAndOpacityOverlayManager.a);
 			if (manager->fadeOutOverlayManager) label->runAction(CCSequence::createWithTwoActions(CCDelayTime::create(1.5f), CCFadeOut::create(1.f)))->setTag(20260819);
