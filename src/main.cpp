@@ -49,6 +49,8 @@ $on_game(ModsLoaded) {
 
 	manager->enabled = Utils::getBool("enabled");
 
+	manager->pedanticPercentage = Utils::getBool("pedanticPercentage");
+
 	manager->addToEditorSlider = Utils::getBool("addToEditorSlider");
 	manager->addToOverlayManager = Utils::getBool("addToOverlayManager");
 	manager->addToLevelEditorUILayer = Utils::getBool("addToLevelEditorUILayer");
@@ -96,6 +98,10 @@ $on_game(ModsLoaded) {
 		if (managerLambda->percentageLabelLevelEditorUILayer) {
 			managerLambda->percentageLabelLevelEditorUILayer->setVisible(managerLambda->enabled && managerLambda->addToLevelEditorUILayer);
 		}
+	});
+	listenForSettingChanges<bool>("pedanticPercentage", [](const bool pedanticPercentageNew) {
+		Manager* managerLambda = Manager::get();
+		managerLambda->pedanticPercentage = pedanticPercentageNew;
 	});
 	listenForSettingChanges<bool>("addToEditorSlider", [](const bool addToEditorSliderNew){
 		Manager* managerLambda = Manager::get();

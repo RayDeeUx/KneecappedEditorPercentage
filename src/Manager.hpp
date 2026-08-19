@@ -52,6 +52,8 @@ protected:
 public:
 	bool enabled = false;
 
+	bool pedanticPercentage = false;
+
 	bool addToEditorSlider = false;
 	bool addToOverlayManager = false;
 	bool addToLevelEditorUILayer = false;
@@ -132,7 +134,7 @@ public:
 		}
 
 		if (levelEditorLayer->m_playbackMode == PlaybackMode::Playing) {
-			manager->percentage = std::clamp<double>(((levelEditorLayer->m_player1 ? (levelEditorLayer->convertToNodeSpace(levelEditorLayer->m_player1->getPosition())).x : (levelEditorLayer->m_objectLayer->convertToNodeSpace(CCDirector::get()->getWinSize() / 2.).x)) / manager->cachedMaximumXPosition) * 100., 0., 100.);
+			manager->percentage = manager->cachedMaximumXPosition == std::numeric_limits<double>::max() ? 0. : std::clamp<double>(((levelEditorLayer->m_player1 ? (levelEditorLayer->convertToNodeSpace(levelEditorLayer->m_player1->getPosition())).x : (levelEditorLayer->m_objectLayer->convertToNodeSpace(CCDirector::get()->getWinSize() / 2.).x)) / manager->cachedMaximumXPosition) * 100., 0., 100.);
 			return;
 		}
 
@@ -170,13 +172,14 @@ public:
 			}
 
 			if (object->m_objectID == 3600) {
-				if (!endTriggersExist) endTriggersExist = true;
 				EndTriggerGameObject* etgo = static_cast<EndTriggerGameObject*>(object);
 
 				if (etgo->m_isTouchTriggered || etgo->m_isSpawnTriggered) {
 					shouldCalculatePercentage = false;
 					continue;
 				}
+
+				if (!endTriggersExist) endTriggersExist = true;
 
 				if (etgo->getPositionX() < minimumEndTriggerPosition) {
 					minimumEndTriggerPosition = etgo->getPositionX();
@@ -186,6 +189,7 @@ public:
 
 		if (!shouldCalculatePercentage || maximumXPosition == 0.) {
 			manager->percentage = 0.;
+			manager->cachedMaximumXPosition = std::numeric_limits<double>::max();
 			return;
 		}
 
@@ -193,7 +197,7 @@ public:
 			maximumXPosition = minimumEndTriggerPosition;
 		}
 
-		manager->cachedMaximumXPosition = maximumXPosition;
+		manager->cachedMaximumXPosition = maximumXPosition + (manager->pedanticPercentage ? 110. : 0.);
 		manager->percentage = std::clamp<double>(((levelEditorLayer->m_objectLayer->convertToNodeSpace(CCDirector::get()->getWinSize() / 2.).x) / maximumXPosition) * 100., 0., 100.);
 	}
 
@@ -305,5 +309,7 @@ public:
 			manager->percentageLabelLevelEditorUILayer->removeMeAndCleanup();
 			manager->percentageLabelLevelEditorUILayer = nullptr;
 		}
+		manager->percentage = 0.;
+		manager->cachedMaximumXPosition = 0.;
 	}
 };
