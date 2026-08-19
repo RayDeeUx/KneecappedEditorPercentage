@@ -20,7 +20,7 @@
 			"default": true
 		},
 		"pedanticPercentage": {
-			"name": "Enabled",
+			"name": "Pedantic Playtesting Percentage",
 			"description": "During editor playtesting ***__ONLY__***, add 110 units to the X position of the furthest object to better reflect the difference in distance between the X position of the furthest object and the X position of the level completion wall at the end of the level during regular gameplay.\n\nNote that this 110 unit calculation is only an ***estimate***.",
 			"type": "bool",
 			"default": true
