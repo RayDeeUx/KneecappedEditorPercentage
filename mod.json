@@ -8,7 +8,7 @@
 	},
 	"id": "raydeeux.kneecappededitorpercentage",
 	"name": "KneecappedEditorPercentage",
-	"version": "v1.0.0",
+	"version": "v1.0.1",
 	"developer": "RayDeeUx",
 	"description": "A kneecapped reimpl of a feature from BetterEdit v5 for GD 2.2.",
 	"repository": "https://codeberg.org/RayDeeUx/KneecappedEditorPercentage",

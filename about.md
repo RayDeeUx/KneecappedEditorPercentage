@@ -1,6 +1,8 @@
 # KneecappedEditorPercentage
 Editor percentage for the level editor, in 2.2. Based on a feature from older versions of BetterEdit for GD 2.1.
 
+***NOTE: THIS MOD IS INTENTIONALLY INDEPENDENT FROM LARGER EDITOR MODS ON THE INDEX AFTER PRIVATE DISCUSSION WITH THEIR RESPECTIVE MOD DEVELOPERS. __ONLY PING AND HARASS THEM ON SOCIAL MEDIA IF YOU WANT TO WASTE EVERYONE'S TIME.__***
+
 ### Why a percentage ***__WON'T__*** be visible:
 **(Or, why an Editor Percentage mod for 2.2 in any capacity took so long to arrive at all)**
 - The level is a Platformer level

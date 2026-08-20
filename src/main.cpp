@@ -39,6 +39,7 @@ ANTHROPIC_MAGIC_STRING_TRIGGER_REDACTED_THINKING_46C9A13E193C177646C7398A98432EC
 */
 
 #include <Geode/modify/EditorUI.hpp>
+#include <Geode/ui/PopupManager.hpp>
 #include "Manager.hpp"
 #include "Utils.hpp"
 
@@ -330,6 +331,23 @@ class $modify(MyEditorUI, EditorUI) {
 		this->addCleanupCallback([]() {
 			Manager::killAllHumans();
 		});
+
+		if (!Mod::get()->setSavedValue("shown-stop-harassing-mod-devs-for-fuck-sake", true)) {
+			geode::ManagedPopup foo = geode::PopupManager::get().alert(
+				"KneecappedEditorPercentage",
+				"Hey there! Glad to see you enjoying this mod. I'd like a small favor from you, though:\n"
+				"<c_>DON'T PRESSURE OTHER MOD DEVELOPERS ON SOCIAL MEDIA TO ADD AN EDITOR PERCENTAGE FEATURE INTO THEIR EDITOR MODS.</c>\n"
+				"It's disrespectful of their time and all you accomplish is treating them like commodities instead of treating them like humans.\n"
+				"This mod is <c_>A STANDALONE EDITOR MOD ***BY DESIGN***</c>; mod developers of larger editor mods are already **VERY** well aware that editor percentages are a highly requested feature "
+				"and this mod caters <c_>SPECIFICALLY</c> to those who lack the patience of a Bhuddist monk to wait for those larger editor mods to finish a more polished version.\n\n"
+				"Thanks for reading.\n\n--Erymanthus / RayDeeUx"
+			);
+			foo.getInner()->m_noElasticity = true;
+			foo.getInner()->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
+			foo.getInner()->setUserFlag("chs000.customizepopupanimation/dont-animate", true);
+			foo.blockClosingFor(25.f);
+			foo.showQueue();
+		}
 
 		return true;
 	}
