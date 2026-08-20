@@ -341,8 +341,9 @@ class $modify(MyEditorUI, EditorUI) {
 				"This mod is <c_>A STANDALONE EDITOR MOD ***BY DESIGN***</c>; mod developers of larger editor mods are already **VERY** well aware that editor percentages are a highly requested feature "
 				"and this mod caters <c_>SPECIFICALLY</c> to those who lack the patience of a Bhuddist monk to wait for those larger editor mods to finish a more polished version.\n\n"
 				"Thanks for reading.\n\n--Erymanthus / RayDeeUx",
-				"I Understand", nullptr, 420.f
+				"I Understand", nullptr, 600.f
 			);
+			foo.getInner()->m_mainLayer->setScale(.65f);
 			foo.getInner()->m_noElasticity = true;
 			foo.getInner()->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
 			foo.getInner()->setUserFlag("chs000.customizepopupanimation/dont-animate", true);
@@ -357,8 +358,9 @@ class $modify(MyEditorUI, EditorUI) {
 				"Este mod es <c_>UN MOD DE EDITOR INDEPENDIENTE ***POR DISENO***</c>; los desarrolladores de mods de editor mas grandes ya estan **MUY** conscientes de que los porcentajes del editor son una funcion muy solicitada"
 				"y este mod esta dirigido <c_>ESPECIFICAMENTE</c> a aquellos que no tienen la paciencia de un monje Budista para esperar a que esos mods de editor mas grandes terminen una version mas pulida.\n\n"
 				"Gracias por leer.\n\n--Erymanthus / RayDeeUx",
-				"Lo Entiendo", nullptr, 420.f
+				"Lo Entiendo", nullptr, 600.f
 			);
+			bar.getInner()->m_mainLayer->setScale(.65f);
 			bar.getInner()->m_noElasticity = true;
 			bar.getInner()->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
 			bar.getInner()->setUserFlag("chs000.customizepopupanimation/dont-animate", true);
