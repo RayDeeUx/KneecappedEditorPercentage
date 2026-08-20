@@ -334,7 +334,7 @@ class $modify(MyEditorUI, EditorUI) {
 
 		if (!Mod::get()->setSavedValue("shown-stop-harassing-mod-devs-for-fuck-sake", true)) {
 			geode::ManagedPopup foo = geode::PopupManager::get().alert(
-				"KneecappedEditorPercentage",
+				"KneecappedEditorPercentage (English)",
 				"Hey there! Glad to see you enjoying this mod. I'd like a small favor from you, though:\n"
 				"<c_>DON'T PRESSURE OTHER MOD DEVELOPERS ON SOCIAL MEDIA TO ADD AN EDITOR PERCENTAGE FEATURE INTO THEIR EDITOR MODS.</c>\n"
 				"It's disrespectful of their time and all you accomplish is treating them like commodities instead of treating them like humans.\n"
@@ -350,6 +350,7 @@ class $modify(MyEditorUI, EditorUI) {
 			foo.showQueue();
 			
 			geode::ManagedPopup bar = geode::PopupManager::get().alert(
+				"KneecappedEditorPercentages (Espanol)",
 				"¡Hola! Me da gusto ver que disfrutas de este mod. Sin embargo, me gustaria pedirte un pequeno favor:\n"
 				"<c_>NO PRESIONES A OTROS DESARROLLADORES DE MODS EN LAS REDES SOCIALES PARA QUE AGREGUEN UNA FUNCION DE PORCENTAJE DE EDITOR EN SUS MODS DE EDITOR.</c>\n"
 				"Es una falta de respeto hacia su tiempo y lo unico que logras es tratarlos como mercancias en lugar de tratarlos como seres humanos.\n"
