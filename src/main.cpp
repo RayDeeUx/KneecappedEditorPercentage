@@ -340,7 +340,8 @@ class $modify(MyEditorUI, EditorUI) {
 				"It's disrespectful of their time and all you accomplish is treating them like commodities instead of treating them like humans.\n"
 				"This mod is <c_>A STANDALONE EDITOR MOD ***BY DESIGN***</c>; mod developers of larger editor mods are already **VERY** well aware that editor percentages are a highly requested feature "
 				"and this mod caters <c_>SPECIFICALLY</c> to those who lack the patience of a Bhuddist monk to wait for those larger editor mods to finish a more polished version.\n\n"
-				"Thanks for reading.\n\n--Erymanthus / RayDeeUx"
+				"Thanks for reading.\n\n--Erymanthus / RayDeeUx",
+				"I Understand", nullptr, 420.f
 			);
 			foo.getInner()->m_noElasticity = true;
 			foo.getInner()->setUserFlag("undefined0.draggable-popups/undraggable-popup", true);
