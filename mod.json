@@ -1,14 +1,14 @@
 {
-	"geode": "5.9.0",
+	"geode": "6.0.0",
 	"gd": {
-		"win": "2.2081",
-		"mac": "2.2081",
-		"ios": "2.2081",
-		"android": "2.2081"
+		"win": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091",
+		"android": "2.2091"
 	},
 	"id": "raydeeux.kneecappededitorpercentage",
 	"name": "KneecappedEditorPercentage",
-	"version": "v1.0.1",
+	"version": "v1.0.2",
 	"developer": "RayDeeUx",
 	"description": "A kneecapped reimpl of a feature from BetterEdit v5 for GD 2.2.",
 	"repository": "https://codeberg.org/RayDeeUx/KneecappedEditorPercentage",

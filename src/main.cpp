@@ -309,9 +309,10 @@ class $modify(MyEditorUI, EditorUI) {
 		MyEditorUI::updatePercentages();
 	}
 
-	void scrollWheel(float x, float y) override {
-		EditorUI::scrollWheel(y, x);
+	bool scrollWheel(float x, float y) {
+		bool result = EditorUI::scrollWheel(y, x);
 		MyEditorUI::updatePercentages();
+		return result;
 	}
 
 	bool init(LevelEditorLayer* lel) {
